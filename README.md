@@ -80,7 +80,7 @@ Processes Heap telemetry events from `HEAP_FRAMEWORK_VIZ_PRODUCTION.HEAP` in Sno
 
 - Python 3.9+
 - Access to the Snowflake data warehouse with appropriate credentials
-- Environment variables for Snowflake authentication (account, user, password)
+- Environment variables for Snowflake authentication: account and user, plus a private key file or a password (see the secrets below)
 
 ## Setup
 
@@ -114,10 +114,11 @@ A [scheduled workflow](.github/workflows/snowflake_queries.yml) runs every day a
 **What it does:**
 
 1. Checks out the repo on an `ubuntu-latest` runner.
-2. Installs Python 3.11 and project dependencies (via `uv`).
-3. Runs `kedro run --pipeline data_transfer` to refresh PyPI download CSVs.
-4. Runs `kedro run --pipeline telemetry_data` to refresh telemetry CSVs.
-5. Commits and pushes any updated CSVs back to `main` (commit message: `Update pipeline outputs [skip ci]`).
+2. Writes the Snowflake private key to a temporary file on the runner, if the key secret is set.
+3. Installs Python 3.11 and project dependencies (via `uv`).
+4. Runs `kedro run --pipeline data_transfer` to refresh PyPI download CSVs.
+5. Runs `kedro run --pipeline telemetry_data` to refresh telemetry CSVs.
+6. Commits and pushes any updated CSVs back to `main` (commit message: `Update pipeline outputs [skip ci]`).
 
 **Required GitHub secrets:**
 
@@ -125,7 +126,9 @@ A [scheduled workflow](.github/workflows/snowflake_queries.yml) runs every day a
 |---|---|
 | `SNOWFLAKE_ACCOUNT` | Snowflake account identifier |
 | `SNOWFLAKE_USER` | Snowflake username |
-| `SNOWFLAKE_PASSWORD` | Snowflake password |
+| `SNOWFLAKE_PRIVATE_KEY_ENCODED` | Private key file for key-pair login, base64-encoded on one line. When set, it's used instead of the password. |
+| `SNOWFLAKE_PRIVATE_KEY_PASSPHRASE` | Passphrase of that private key |
+| `SNOWFLAKE_PASSWORD` | Snowflake password, used only while the key secret isn't set |
 | `SNOWFLAKE_ROLE` | Snowflake role |
 
 The workflow can also be triggered manually via `workflow_dispatch`.

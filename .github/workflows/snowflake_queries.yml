@@ -18,10 +18,33 @@ jobs:
       SNOWFLAKE_ROLE: ${{ secrets.SNOWFLAKE_ROLE }}
       SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
       SNOWFLAKE_PASSWORD: ${{ secrets.SNOWFLAKE_PASSWORD }}
+      SNOWFLAKE_PRIVATE_KEY_PASSPHRASE: ${{ secrets.SNOWFLAKE_PRIVATE_KEY_PASSPHRASE }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      # Snowflake key-pair login. Until the key secret is set, this step does
+      # nothing and the pipelines log in with SNOWFLAKE_PASSWORD, as before.
+      # The key file goes to the runner's temp folder, outside the repo, so the
+      # commit step below can never pick it up.
+      - name: Set up Snowflake private key
+        env:
+          SNOWFLAKE_PRIVATE_KEY_B64: ${{ secrets.SNOWFLAKE_PRIVATE_KEY_ENCODED }}
+        run: |
+          if [ -z "$SNOWFLAKE_PRIVATE_KEY_B64" ]; then
+            echo "No SNOWFLAKE_PRIVATE_KEY_ENCODED secret, so Snowflake login uses the password."
+            exit 0
+          fi
+          umask 077
+          key_file="$RUNNER_TEMP/snowflake_key.p8"
+          printf '%s' "$SNOWFLAKE_PRIVATE_KEY_B64" | base64 --decode > "$key_file"
+          if ! grep -q -- '-----BEGIN .*PRIVATE KEY-----' "$key_file"; then
+            echo "::error::SNOWFLAKE_PRIVATE_KEY_ENCODED doesn't decode to a private key file."
+            exit 1
+          fi
+          echo "SNOWFLAKE_PRIVATE_KEY_FILE=$key_file" >> "$GITHUB_ENV"
+          echo "Snowflake login uses the key pair."
 
       - name: Set up Python
         uses: actions/setup-python@v5
