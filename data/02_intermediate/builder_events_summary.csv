@@ -1,6 +1,6 @@
 "event","events","distinct_users","first_seen","last_seen"
-"custom_events_app_opened",612,214,2025-11-05,2026-12-01
-"custom_events_project_created",107,96,2025-11-05,2026-12-01
+"custom_events_app_opened",614,215,2025-11-05,2026-12-07
+"custom_events_project_created",108,97,2025-11-05,2026-12-07
 "custom_events_dataset_added",168,57,2025-11-05,2026-12-01
 "custom_events_node_added",154,56,2025-11-07,2026-12-01
 "custom_events_code_viewed",146,45,2025-11-05,2026-12-01
