@@ -9,6 +9,6 @@
 "experimental",false,"netcdf",9,1148,8253,2026-06-18,2026-12-17
 "experimental",false,"optuna",3,177,453,2026-08-02,2026-11-13
 "experimental",false,"mlrun",3,4,16,2026-06-15,2026-06-16
-"experimental",false,"pypdf",1,245,488,2026-08-26,2026-12-15
-"experimental",false,"rioxarray",1,131,396,2026-11-12,2026-12-18
 "experimental",false,"prophet",1,50,100,2026-10-13,2026-10-14
+"experimental",false,"rioxarray",1,131,396,2026-11-12,2026-12-18
+"experimental",false,"pypdf",1,245,488,2026-08-26,2026-12-15
