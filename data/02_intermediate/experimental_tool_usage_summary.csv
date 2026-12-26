@@ -6,9 +6,9 @@
 "experimental",true,"Opik (LLM observability)",4,32,141,2026-06-03,2026-08-12
 "experimental",false,"pytorch",73,159,373,2026-08-02,2026-12-12
 "experimental",false,"feast",41,62,188,2026-07-15,2026-07-20
-"experimental",false,"netcdf",10,1289,9432,2026-06-18,2026-12-21
+"experimental",false,"netcdf",10,1442,10654,2026-06-18,2026-12-25
 "experimental",false,"mlrun",3,4,16,2026-06-15,2026-06-16
 "experimental",false,"optuna",3,177,453,2026-08-02,2026-11-13
 "experimental",false,"pypdf",1,247,492,2026-08-26,2026-12-21
-"experimental",false,"rioxarray",1,139,420,2026-11-12,2026-12-21
 "experimental",false,"prophet",1,50,100,2026-10-13,2026-10-14
+"experimental",false,"rioxarray",1,139,420,2026-11-12,2026-12-21

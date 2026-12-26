@@ -148,7 +148,7 @@
 "2026-06","kedro package",25
 "2026-07","kedro run",663
 "2026-07","kedro viz",198
-"2026-07","kedro new",171
+"2026-07","kedro new",172
 "2026-07","kedro pipeline",159
 "2026-07","kedro ipython",52
 "2026-07","kedro jupyter",47
@@ -165,8 +165,8 @@
 "2026-09","kedro new",159
 "2026-09","kedro pipeline",143
 "2026-09","kedro ipython",34
-"2026-09","kedro package",32
 "2026-09","kedro jupyter",32
+"2026-09","kedro package",32
 "2026-10","kedro run",565
 "2026-10","kedro new",194
 "2026-10","kedro viz",148
@@ -181,10 +181,10 @@
 "2026-11","kedro jupyter",27
 "2026-11","kedro ipython",24
 "2026-11","kedro package",17
-"2026-12","kedro run",307
-"2026-12","kedro viz",83
-"2026-12","kedro new",56
+"2026-12","kedro run",310
+"2026-12","kedro viz",85
+"2026-12","kedro new",57
 "2026-12","kedro pipeline",36
-"2026-12","kedro package",13
-"2026-12","kedro jupyter",13
-"2026-12","kedro ipython",11
+"2026-12","kedro jupyter",14
+"2026-12","kedro package",14
+"2026-12","kedro ipython",12
