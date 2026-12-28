@@ -165,8 +165,8 @@
 "2026-09","kedro new",159
 "2026-09","kedro pipeline",144
 "2026-09","kedro ipython",34
-"2026-09","kedro package",32
 "2026-09","kedro jupyter",32
+"2026-09","kedro package",32
 "2026-10","kedro run",565
 "2026-10","kedro new",194
 "2026-10","kedro viz",148
@@ -181,10 +181,10 @@
 "2026-11","kedro jupyter",27
 "2026-11","kedro ipython",24
 "2026-11","kedro package",17
-"2026-12","kedro run",311
+"2026-12","kedro run",312
 "2026-12","kedro viz",88
 "2026-12","kedro new",59
 "2026-12","kedro pipeline",39
-"2026-12","kedro package",14
+"2026-12","kedro package",15
 "2026-12","kedro jupyter",14
 "2026-12","kedro ipython",12
